@@ -1,0 +1,75 @@
+[project]
+name = "halflife"
+version = "0.1.0"
+description = "Half-Life — an epistemic portfolio. Track beliefs as perishable inventory, measure your calibration and decay."
+authors = [{ name = "Ravi Purushottam", email = "ravi.purushottamrajpurohit@gmail.com" }]
+license = { text = "AGPL-3.0-only" }
+requires-python = ">=3.10"
+readme = "README.md"
+keywords = ["epistemic-hygiene", "calibration", "forecasting", "fastapi", "react"]
+classifiers = [
+    "Framework :: FastAPI",
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU Affero General Public License v3",
+]
+
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "sqlmodel>=0.0.16",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.1",
+    "python-jose[cryptography]>=3.3",
+    "bcrypt>=4.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+    "ruff>=0.4",
+    "black>=24.3",
+    "isort>=5.13",
+]
+
+[project.urls]
+Repository = "https://github.com/ravipurohit1991/halflife"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+include = ["app*"]
+
+# --- Ruff ---
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+extend-exclude = ["frontend", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "W"]
+# B008: FastAPI uses Depends() in argument defaults by design.
+ignore = ["E501", "B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+# --- Black ---
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+
+# --- isort ---
+[tool.isort]
+profile = "black"
+known_first_party = ["app"]
+line_length = 88
+
+# --- Pytest ---
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]

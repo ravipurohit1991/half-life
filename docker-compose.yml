@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/halflife.db
+      SECRET_KEY: ${SECRET_KEY:-dev-only-not-for-production-use-a-long-random-string}
+      BACKEND_CORS_ORIGINS: http://localhost:5173
+      ALLOW_NEW_REGISTRATIONS: "true"
+    volumes:
+      - ./data:/data
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:8000
+    depends_on:
+      - backend
